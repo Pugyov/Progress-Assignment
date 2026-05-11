@@ -1,0 +1,33 @@
+﻿@page "/"
+
+<h2>PM Assignment -Telerik Grid</h2>
+
+<TelerikGrid Data="@Employees"
+             Pageable="true"
+             Sortable="true"
+             PageSize="5">
+    <GridColumns>
+        <GridColumn Field="@nameof(Employee.Id)" Title="ID" Width="60px" />
+        <GridColumn Field="@nameof(Employee.Name)" Title="Name" />
+        <GridColumn Field="@nameof(Employee.Department)" Title="Department" />
+        <GridColumn Field="@nameof(Employee.Salary)" Title="Salary" DisplayFormat="{0:C}" />
+    </GridColumns>
+</TelerikGrid>
+
+@code {
+    private List<Employee> Employees = Enumerable.Range(1, 20).Select(i => new Employee
+    {
+        Id = i,
+        Name = $"Employee {i}",
+        Department = i % 3 == 0 ? "Engineering" : i % 3 == 1 ? "Marketing" : "Design",
+        Salary = 30000 + (i * 1500)
+    }).ToList();
+
+    public class Employee
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public string? Department { get; set; }
+        public decimal Salary { get; set; }
+    }
+}
